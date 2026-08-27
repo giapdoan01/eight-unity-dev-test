@@ -115,7 +115,6 @@ public sealed class GemManager : MonoBehaviour
     {
         Vector3 worldPosition = gem.transform.position;
 
-        // Hide the world gem right away; the UI fly icon represents it from here on.
         factory.Recycle(gem);
 
         if (UIManager.Instance != null && UIManager.Instance.SpawnGemFly(worldPosition, flyDuration))
@@ -136,7 +135,6 @@ public sealed class GemManager : MonoBehaviour
             center.y + spawnHeight,
             center.z + Random.Range(-areaSize.z * 0.5f, areaSize.z * 0.5f));
 
-        // Cast down from the allowed spawn area to land on the ground below.
         if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, Mathf.Infinity, groundLayers, QueryTriggerInteraction.Ignore))
         {
             return hit.point + Vector3.up * spawnYOffset;

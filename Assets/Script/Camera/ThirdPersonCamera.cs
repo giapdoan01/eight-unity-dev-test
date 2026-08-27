@@ -17,17 +17,11 @@ public sealed class ThirdPersonCamera : MonoBehaviour
     private bool yawInitialized;
     private bool followActive = true;
 
-    /// <summary>
-    /// Tạm tắt/bật follow. Dùng khi Intro tự điều khiển camera, sau đó trả quyền về đây.
-    /// </summary>
     public void SetFollowActive(bool active)
     {
         followActive = active;
     }
 
-    /// <summary>
-    /// Trả về vị trí + hướng mà camera follow đang muốn nhắm tới tại frame hiện tại.
-    /// </summary>
     public void GetDesiredPose(out Vector3 position, out Quaternion rotation)
     {
         if (!yawInitialized && target != null)

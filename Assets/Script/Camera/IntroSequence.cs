@@ -6,10 +6,8 @@ public sealed class IntroSequence : MonoBehaviour
     [System.Serializable]
     public struct IntroShot
     {
-        [Tooltip("Camera nhảy đến điểm này khi bắt đầu shot (điểm A / C / E).")]
         public Transform startPoint;
 
-        [Tooltip("Điểm kết thúc shot (điểm B / D). Để trống (null) ở SHOT CUỐI: camera sẽ blend mượt về vị trí follow Player.")]
         public Transform endPoint;
 
         [Min(0.01f)]
@@ -21,7 +19,6 @@ public sealed class IntroSequence : MonoBehaviour
     [SerializeField] private ThirdPersonCamera followCamera;
 
     [Header("Waypoints")]
-    [Tooltip("Mỗi phần tử là 1 đoạn bay: A→B, C→D, ... Đoạn cuối bỏ trống endPoint để blend về follow.")]
     [SerializeField] private IntroShot[] shots;
 
     [Header("Blend kết thúc")]
@@ -76,13 +73,11 @@ public sealed class IntroSequence : MonoBehaviour
                 IntroShot shot = shots[i];
                 bool isLastShot = i == shots.Length - 1;
 
-                // Nhảy camera về điểm bắt đầu của shot.
                 if (shot.startPoint != null)
                 {
                     camera.transform.SetPositionAndRotation(shot.startPoint.position, shot.startPoint.rotation);
                 }
 
-                // Shot cuối bỏ trống endPoint -> blend mượt về vị trí follow Player.
                 if (isLastShot && shot.endPoint == null && followCamera != null)
                 {
                     yield return BlendToFollowRoutine(camera, finalBlendDuration);
@@ -91,7 +86,6 @@ public sealed class IntroSequence : MonoBehaviour
                     yield break;
                 }
 
-                // Shot thường: bay từ startPoint đến endPoint.
                 if (shot.startPoint != null && shot.endPoint != null)
                 {
                     yield return MoveRoutine(camera, shot.startPoint, shot.endPoint, shot.duration);
@@ -99,7 +93,6 @@ public sealed class IntroSequence : MonoBehaviour
             }
         }
 
-        // Không có đoạn blend cuối -> tra quyền follow ngay.
         if (followCamera != null)
         {
             followCamera.SetFollowActive(true);
