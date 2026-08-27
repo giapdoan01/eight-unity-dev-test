@@ -31,6 +31,11 @@
 # Visual Studio cache directory
 .vs/
 
+# Visual Studio Code
+
+# Unity .utmp (Unity Test Metrics/Profiler data)
+.utmp
+
 # JetBrains Rider
 .idea/
 
